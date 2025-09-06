@@ -35,6 +35,7 @@ class _CustomBottomNavigationBar extends State<CustomBottomNavigationBar> {
    @override
    Widget build(BuildContext context) {
     return BottomNavigationBar(
+      selectedItemColor: Theme.of(context).colorScheme.error,
       items : [
         BottomNavigationBarItem(icon: Icon(Icons.restaurant_menu), label: "Home"),
         BottomNavigationBarItem(icon: Icon(Icons.favorite), label: "Favoritas"),

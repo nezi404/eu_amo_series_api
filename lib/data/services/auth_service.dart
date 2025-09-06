@@ -76,20 +76,22 @@ class AuthService {
       }
 
       final result = await insertUser(email: email, password: password);
-      return result.fold((left) => Left(left), (right) async {
+      return await result.fold((left) => Left(left), (right) async {
         await _supabaseClient.from('profiles').insert({
           'id': result.right.user!.id,
           'username': username,
           'avatar_url': avatarUrl,
         });
+        // redirecionar para a tela de login
         return Right(right);
       });
     } on PostgrestException catch (e) {
+      print("${e.toString()}");
       switch(e.code) {
         case '23505':
           return Left(AppError('E-mail já registrado'));
         default:
-          return Left(AppError('Erro ao registrar usuário', e));
+          return Left(AppError('Erro ao registrar usuário, email possivelmente já cadastrado', e));
       }
     } catch (e) {
       //error relacionado ao banco de dados no geral

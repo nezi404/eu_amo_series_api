@@ -71,7 +71,7 @@ class _ProfileViewState extends State<ProfileView> {
                 ),
               ),
             ),
-            const SizedBox(height: 24,),
+            const SizedBox(height: 32,),
               Text(
                 user?.username ?? "", 
                 style: GoogleFonts.comicNeue(
@@ -82,6 +82,7 @@ class _ProfileViewState extends State<ProfileView> {
               ),
             const SizedBox(height: 8,),
             Text(user?.email ?? ""),
+            const SizedBox(height: 32),
             SizedBox(
               height: 50,
               width: double.infinity,
